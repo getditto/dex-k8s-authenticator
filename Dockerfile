@@ -1,4 +1,4 @@
-FROM golang:1.23-alpine
+FROM golang:1.26.11-alpine
 
 RUN apk add --no-cache --update alpine-sdk bash
 
@@ -15,7 +15,7 @@ COPY . .
 
 RUN make build
 
-FROM alpine:3.18
+FROM alpine:3.24.4
 
 # Dex connectors, such as GitHub and Google logins require root certificates.
 # Proper installations should manage those certificates, but it's a bad user
